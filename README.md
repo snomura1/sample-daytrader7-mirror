@@ -25,6 +25,28 @@ mvn liberty:run
 
 Once the server has been started, go to [http://localhost:9082/daytrader](http://localhost:9082/daytrader) to interact with the sample.
 
+### Docker Compose で起動する方法
+
+docker-compose を使用してアプリケーションを簡単に起動できます：
+
+```bash
+# バックグラウンドで起動
+docker compose up -d
+
+# ログを確認
+docker compose logs -f
+
+# 停止
+docker compose down
+```
+
+起動後、ブラウザで [http://localhost:9082/daytrader](http://localhost:9082/daytrader) にアクセスしてください。
+
+**注意事項:**
+- 初回起動時はMavenビルドのため5-10分程度かかります
+- アプリケーションの完全な起動には約2分かかります（healthcheckで確認可能）
+- データベースはコンテナ内に組み込まれたDerbyを使用します
+
 ### To containerize the application with DB2, you can run command 
 ```
 docker build -t sample-daytrader7 -f Containerfile_db2 .

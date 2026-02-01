@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  daytrader7:
+    build:
+      context: .
+      dockerfile: Dockerfile.build
+    container_name: daytrader7
+    ports:
+      - "9082:9082"
+      - "9443:9443"
+    environment:
+      - WLP_LOGGING_CONSOLE_FORMAT=simple
+      - WLP_LOGGING_CONSOLE_LOGLEVEL=info
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9082/daytrader"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    restart: unless-stopped
